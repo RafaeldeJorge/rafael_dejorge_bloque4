@@ -45,21 +45,21 @@ INICIO
     DEFINIR función update_player (player_id, nombre, descripcion, equipo, valor_mercado)
         OBTENER una conexión (get_connection)
         INTENTAR
-            ACTUALIZAR el jugador con el id que coincida con player_id
+            ACTUALIZAR el jugador con el id que coincida con (player_id)
             GUARDAR los cambios
-            DEVOLVER True si se actualizó, False si no se encontró, SINO False
+            DEVOLVER True si se actualizó, SINO False
         FINALMENTE
             CERRAR la conexión
                
     DEFINIR función delete_player (player_id)
         OBTENER una conexión (get_connection)
         INTENTAR
-            BORRAR el jugador con el id que coincida con player_id
+            BORRAR el jugador con el id que coincida con (player_id)
             GUARDAR los cambios
-            DEVOLVER True si se eliminó, False si no se encontró, SINO False
+            DEVOLVER True si se eliminó, SINO False
         FINALMENTE
             CERRAR la conexión
-    FIN
+FIN
 """
 
 import sqlite3

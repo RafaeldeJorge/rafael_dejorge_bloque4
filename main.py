@@ -3,7 +3,7 @@ PSEUDOCÓDIGO
 
 INICIO
     CREAR la tabla de la base de datos SI NO EXISTE (create_tables)
-    CREAR la aplicación FastAPI (app)
+    CREAR la aplicación FastAPI con título y descripción (app)
 
     DEFINIR la ruta POST /items (create_item)
         RECIBIR los datos del jugador (data)
@@ -40,7 +40,10 @@ from app.modelos import Player, PlayerCreate
 
 create_tables()
 
-app = FastAPI()
+app = FastAPI(
+    title="Catálogo de jugadores de LaLiga",
+    description="API para gestionar un catálogo de jugadores de LaLiga con FastAPI y SQLite.",
+)
 
 
 @app.post("/items", status_code=201)
@@ -66,7 +69,7 @@ def list_items() -> list[Player]:
     return logic.get_all_players()
 
 
-@app.get("/items/{item_id}")
+@app.get("/items/{item_id}", responses={404: {"description": "Jugador no encontrado"}})
 def get_item(item_id: int) -> Player:
     """Obtiene un jugador del catálogo por su ID.
 
@@ -85,7 +88,7 @@ def get_item(item_id: int) -> Player:
     return player
 
 
-@app.put("/items/{item_id}")
+@app.put("/items/{item_id}", responses={404: {"description": "Jugador no encontrado"}})
 def update_item(item_id: int, data: PlayerCreate) -> Player:
     """Actualiza un jugador existente en el catálogo.
 
@@ -105,7 +108,7 @@ def update_item(item_id: int, data: PlayerCreate) -> Player:
     return player
 
 
-@app.delete("/items/{item_id}")
+@app.delete("/items/{item_id}", responses={404: {"description": "Jugador no encontrado"}})
 def delete_item(item_id: int) -> dict:
     """Elimina un jugador del catálogo por su ID de forma permanente.
 

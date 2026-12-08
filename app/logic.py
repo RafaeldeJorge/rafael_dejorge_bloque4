@@ -3,28 +3,28 @@ PSEUDOCÓDIGO
 
 INICIO
     DEFINIR función create_player (data)
-        INSERTAR un nuevo jugador en la base de datos con insert_player
+        INSERTAR un nuevo jugador en la base de datos (insert_player)
         DEVOLVER un objeto Player con el id asignado y los datos del jugador recibidos
    
     DEFINIR función get_all_players
-        OBTENER todas las filas de jugadores con select_all_players
-        CONVERTIR cada fila en un objeto Player con from_row
+        OBTENER todas las filas de jugadores (select_all_players)
+        CONVERTIR cada fila en un objeto Player (from_row)
         DEVOLVER la lista de jugadores
 
     DEFINIR función get_player (player_id)
-        OBTENER la fila del jugador con select_player_by_id
+        OBTENER la fila del jugador (select_player_by_id)
         SI no existe
             DEVOLVER None
-        DEVOLVER la fila convertida en un objeto Player con from_row
+        DEVOLVER la fila convertida en un objeto Player (from_row)
 
     DEFINIR función update_player (player_id, data)
-        ACTUALIZAR el jugador con update_player
+        ACTUALIZAR el jugador (update_player)
         SI no existía
             DEVOLVER None
         DEVOLVER un objeto Player con el id y los datos actualizados
 
     DEFINIR función delete_player (player_id)
-        BORRAR el jugador con delete_player
+        BORRAR el jugador (delete_player)
         DEVOLVER True si se ha eliminado, False si no existía
 FIN
 """
