@@ -41,7 +41,25 @@ INICIO
             DEVOLVER la fila encontrada o None si no existe
         FINALMENTE
             CERRAR la conexión
-FIN
+
+    DEFINIR función update_player (player_id, nombre, descripcion, equipo, valor_mercado)
+        OBTENER una conexión (get_connection)
+        INTENTAR
+            ACTUALIZAR el jugador con el id que coincida con player_id
+            GUARDAR los cambios
+            DEVOLVER True si se actualizó, False si no se encontró, SINO False
+        FINALMENTE
+            CERRAR la conexión
+               
+    DEFINIR función delete_player (player_id)
+        OBTENER una conexión (get_connection)
+        INTENTAR
+            BORRAR el jugador con el id que coincida con player_id
+            GUARDAR los cambios
+            DEVOLVER True si se eliminó, False si no se encontró, SINO False
+        FINALMENTE
+            CERRAR la conexión
+    FIN
 """
 
 import sqlite3
@@ -135,5 +153,50 @@ def select_player_by_id(player_id: int) -> sqlite3.Row | None:
         return conexion.execute(
             "SELECT * FROM jugadores WHERE id = ?", (player_id,)
         ).fetchone()
+    finally:
+        conexion.close()
+
+
+def update_player(player_id: int, nombre: str, descripcion: str, equipo: str, valor_mercado: float) -> bool:
+    """Actualiza un jugador existente en la base de datos.
+
+    Args:
+        player_id (int): ID del jugador a actualizar.
+        nombre (str): Nuevo nombre del jugador.
+        descripcion (str): Nueva descripción del jugador.
+        equipo (str): Nuevo equipo del jugador.
+        valor_mercado (float): Nuevo valor de mercado del jugador.
+
+    Returns:
+        bool: True si se actualizó el jugador, False si no se encontró.
+    """
+    conexion = get_connection()
+    try:
+        cursor = conexion.execute(
+            "UPDATE jugadores SET nombre = ?, descripcion = ?, equipo = ?, valor_mercado = ? WHERE id = ?",
+            (nombre, descripcion, equipo, valor_mercado, player_id),
+        )
+        conexion.commit()
+        return cursor.rowcount > 0
+    finally:
+        conexion.close()
+
+
+def delete_player(player_id: int) -> bool:
+    """Elimina un jugador de la base de datos por su ID.
+
+    Args:
+        player_id (int): ID del jugador a eliminar.
+
+    Returns:
+        bool: True si se eliminó el jugador, False si no se encontró.
+    """
+    conexion = get_connection()
+    try:
+        cursor = conexion.execute(
+            "DELETE FROM jugadores WHERE id = ?", (player_id,)
+        )
+        conexion.commit()
+        return cursor.rowcount > 0
     finally:
         conexion.close()
